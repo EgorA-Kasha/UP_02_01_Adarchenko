@@ -23,6 +23,7 @@ namespace UP_02_01_Adarchenko
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new pages.LoginPage());
         }
     }
 }
