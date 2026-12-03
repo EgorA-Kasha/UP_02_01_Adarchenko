@@ -79,12 +79,22 @@
     <Compile Include="OrderProduct.cs">
       <DependentUpon>BicyclesModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="pages\OrderEditPage.xaml.cs">
+      <DependentUpon>OrderEditPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\OrderListPage.xaml.cs">
+      <DependentUpon>OrderListPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="pages\ProductEditPage.xaml.cs">
+      <DependentUpon>ProductEditPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="PickUpPoint.cs">
       <DependentUpon>BicyclesModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Product.cs">
       <DependentUpon>BicyclesModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ProductPartial.cs" />
     <Compile Include="Role.cs">
       <DependentUpon>BicyclesModel.tt</DependentUpon>
     </Compile>
@@ -127,6 +137,18 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="pages\LoginPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\OrderEditPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\OrderListPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="pages\ProductEditPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -180,20 +202,48 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="images\1.JPG" />
-    <Resource Include="images\10.JPG" />
-    <Resource Include="images\2.JPG" />
-    <Resource Include="images\3.JPG" />
-    <Resource Include="images\4.JPG" />
-    <Resource Include="images\5.JPG" />
-    <Resource Include="images\6.JPG" />
-    <Resource Include="images\7.JPG" />
-    <Resource Include="images\8.JPG" />
-    <Resource Include="images\9.JPG" />
-    <Resource Include="images\icon.ico" />
-    <Resource Include="images\icon.jpg" />
-    <Resource Include="images\icon.png" />
-    <Resource Include="images\picture.png" />
+    <Resource Include="images\1.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\10.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\2.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\3.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\4.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\5.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\6.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\7.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\8.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\9.JPG">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\icon.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="images\picture.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
   </ItemGroup>
   <ItemGroup>
     <Content Include="BicyclesModel.Context.tt">

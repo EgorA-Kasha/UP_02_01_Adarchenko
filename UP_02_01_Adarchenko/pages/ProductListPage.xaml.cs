@@ -46,8 +46,7 @@ namespace UP_02_01_Adarchenko.pages
                 UserNameText.Text = "Гость";
             }
 
-            LoadData();
-            NavigationService.Navigated += (s, e) => LoadData();
+            Loaded += (s, e) => LoadData();
         }
 
         private void LoadData()
@@ -58,6 +57,9 @@ namespace UP_02_01_Adarchenko.pages
 
         private void ApplyFilters()
         {
+            if (FilterCombo == null || SearchBox == null || SortCombo == null || _allProducts == null)
+                return;
+
             var query = _allProducts.AsEnumerable();
 
             if (FilterCombo.SelectedIndex == 1)
