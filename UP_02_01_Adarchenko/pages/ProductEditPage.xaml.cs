@@ -69,19 +69,56 @@ namespace UP_02_01_Adarchenko.pages
         {
             OpenFileDialog dialog = new OpenFileDialog();
             dialog.Filter = "Image files (*.png;*.jpeg;*.jpg)|*.png;*.jpeg;*.jpg";
+
             if (dialog.ShowDialog() == true)
             {
-                BitmapImage img = new BitmapImage(new Uri(dialog.FileName));
-                if (img.PixelWidth > 300 || img.PixelHeight > 200)
+                BitmapImage originalImg = new BitmapImage();
+                originalImg.BeginInit();
+                originalImg.UriSource = new Uri(dialog.FileName);
+                originalImg.CacheOption = BitmapCacheOption.OnLoad;
+                originalImg.EndInit();
+
+                _newImagePath = Path.GetFileName(dialog.FileName);
+                string destPath = Path.Combine(Environment.CurrentDirectory, "images", _newImagePath);
+
+                string directoryPath = Path.GetDirectoryName(destPath);
+                if (!Directory.Exists(directoryPath))
                 {
-                    MessageBox.Show("Размер изображения не должен превышать 300x200 пикселей", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                    return;
+                    Directory.CreateDirectory(directoryPath);
                 }
 
-                _newImagePath = Guid.NewGuid().ToString() + Path.GetExtension(dialog.FileName);
-                string destPath = Path.Combine(Environment.CurrentDirectory, "images", _newImagePath);
-                File.Copy(dialog.FileName, destPath, true);
-                ProductImage.Source = new BitmapImage(new Uri(destPath));
+                if (originalImg.PixelWidth > 300 || originalImg.PixelHeight > 200)
+                {
+                    double ratio = Math.Min(300.0 / originalImg.PixelWidth, 200.0 / originalImg.PixelHeight);
+                    TransformedBitmap tb = new TransformedBitmap(originalImg, new ScaleTransform(ratio, ratio));
+
+                    using (FileStream stream = new FileStream(destPath, FileMode.Create))
+                    {
+                        BitmapEncoder encoder;
+                        if (Path.GetExtension(destPath).ToLower() == ".png")
+                        {
+                            encoder = new PngBitmapEncoder();
+                        }
+                        else
+                        {
+                            encoder = new JpegBitmapEncoder();
+                        }
+
+                        encoder.Frames.Add(BitmapFrame.Create(tb));
+                        encoder.Save(stream);
+                    }
+                }
+                else
+                {
+                    File.Copy(dialog.FileName, destPath, true);
+                }
+
+                BitmapImage displayImg = new BitmapImage();
+                displayImg.BeginInit();
+                displayImg.UriSource = new Uri(destPath);
+                displayImg.CacheOption = BitmapCacheOption.OnLoad;
+                displayImg.EndInit();
+                ProductImage.Source = displayImg;
             }
         }
 
@@ -122,14 +159,34 @@ namespace UP_02_01_Adarchenko.pages
             {
                 _product.Id = App.db.Product.Any() ? App.db.Product.Max(p => p.Id) + 1 : 1;
                 _product.Article = "ART" + Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
-                _product.Image = _newImagePath;
                 _product.IsDeleted = false;
+
+                _product.Image = _newImagePath;
                 App.db.Product.Add(_product);
             }
             else if (_newImagePath != _product.Image && !string.IsNullOrWhiteSpace(_product.Image))
             {
                 string oldPath = Path.Combine(Environment.CurrentDirectory, "images", _product.Image);
-                if (File.Exists(oldPath)) File.Delete(oldPath);
+                if (File.Exists(oldPath))
+                {
+                    try { File.Delete(oldPath); } catch { }
+                }
+
+                if (!string.IsNullOrWhiteSpace(_newImagePath))
+                {
+                    string ext = Path.GetExtension(_newImagePath);
+                    string newFileName = _product.Id.ToString() + "_" + Guid.NewGuid().ToString().Substring(0, 4) + ext;
+                    string tempPath = Path.Combine(Environment.CurrentDirectory, "images", _newImagePath);
+                    string newPath = Path.Combine(Environment.CurrentDirectory, "images", newFileName);
+
+                    if (File.Exists(tempPath))
+                    {
+                        if (File.Exists(newPath)) File.Delete(newPath);
+                        File.Move(tempPath, newPath);
+                    }
+                    _newImagePath = newFileName;
+                }
+
                 _product.Image = _newImagePath;
             }
 

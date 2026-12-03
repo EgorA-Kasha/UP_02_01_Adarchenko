@@ -27,7 +27,7 @@
             <Button x:Name="AddButton" Content="Добавить заказ" Click="AddButton_Click" Grid.Column="3" Visibility="Collapsed"/>
         </Grid>
 
-        <ListBox x:Name="OrdersList" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+        <ListBox x:Name="OrdersList" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" MouseDoubleClick="OrdersList_MouseDoubleClick">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5">

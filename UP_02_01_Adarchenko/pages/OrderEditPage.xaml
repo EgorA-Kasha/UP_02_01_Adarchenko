@@ -13,9 +13,9 @@
             <TextBlock Text="Артикул заказа"/>
             <TextBox x:Name="ArticleBox"/>
             <TextBlock Text="Статус заказа"/>
-            <ComboBox x:Name="StatusCombo" DisplayMemberPath="Name"/>
+            <ComboBox x:Name="StatusCombo" DisplayMemberPath="Name" SelectedValuePath="Id"/>
             <TextBlock Text="Адрес пункта выдачи"/>
-            <ComboBox x:Name="AddressCombo" DisplayMemberPath="Address"/>
+            <ComboBox x:Name="AddressCombo" DisplayMemberPath="Address" SelectedValuePath="Id"/>
             <TextBlock Text="Дата заказа"/>
             <DatePicker x:Name="OrderDatePicker"/>
             <TextBlock Text="Дата доставки"/>

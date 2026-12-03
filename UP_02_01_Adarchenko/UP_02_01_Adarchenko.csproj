@@ -189,6 +189,7 @@
       <DependentUpon>BicyclesModel.edmx</DependentUpon>
     </None>
     <None Include="docs\DemoBicycleDiagramm.pdf" />
+    <None Include="docs\DemoBicycleERDiagramm.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>

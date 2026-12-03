@@ -44,5 +44,20 @@ namespace UP_02_01_Adarchenko.pages
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.GoBack();
 
         private void AddButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new OrderEditPage(null, _currentUser));
+
+        private void OrdersList_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (_currentUser.RoleId != 1)
+            {
+                return;
+            }
+
+            var selectedOrder = OrdersList.SelectedItem as Order;
+
+            if (selectedOrder != null)
+            {
+                NavigationService.Navigate(new OrderEditPage(selectedOrder, _currentUser));
+            }
+        }
     }
 }

@@ -16,13 +16,13 @@
             <TextBlock Text="Наименование товара"/>
             <TextBox x:Name="NameBox"/>
             <TextBlock Text="Категория товара"/>
-            <ComboBox x:Name="CategoryCombo" DisplayMemberPath="Name"/>
+            <ComboBox x:Name="CategoryCombo" DisplayMemberPath="Name" SelectedValuePath="Id"/>
             <TextBlock Text="Описание товара"/>
             <TextBox x:Name="DescriptionBox" AcceptsReturn="True" Height="60"/>
             <TextBlock Text="Производитель"/>
-            <ComboBox x:Name="ManufacturerCombo" DisplayMemberPath="Name"/>
+            <ComboBox x:Name="ManufacturerCombo" DisplayMemberPath="Name" SelectedValuePath="Id"/>
             <TextBlock Text="Поставщик"/>
-            <ComboBox x:Name="SupplierCombo" DisplayMemberPath="Name"/>
+            <ComboBox x:Name="SupplierCombo" DisplayMemberPath="Name" SelectedValuePath="Id"/>
             <TextBlock Text="Цена"/>
             <TextBox x:Name="PriceBox"/>
             <TextBlock Text="Единица измерения"/>

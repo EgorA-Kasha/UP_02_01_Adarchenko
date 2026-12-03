@@ -101,5 +101,20 @@ namespace UP_02_01_Adarchenko.pages
         private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new LoginPage());
         private void OrdersButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new OrderListPage(_currentUser));
         private void AddButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new ProductEditPage(null, _currentUser));
+
+        private void ProductsList_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            if (_currentUser == null || _currentUser.RoleId != 1)
+            {
+                return;
+            }
+
+            var selectedProduct = ProductsList.SelectedItem as Product;
+
+            if (selectedProduct != null)
+            {
+                NavigationService.Navigate(new ProductEditPage(selectedProduct, _currentUser));
+            }
+        }
     }
 }
