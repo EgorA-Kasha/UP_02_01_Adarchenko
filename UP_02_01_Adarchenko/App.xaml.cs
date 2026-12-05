@@ -13,5 +13,6 @@ namespace UP_02_01_Adarchenko
     /// </summary>
     public partial class App : Application
     {
+        public static Entities db = new Entities();
     }
 }
