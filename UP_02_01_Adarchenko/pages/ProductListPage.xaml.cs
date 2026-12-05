@@ -37,11 +37,9 @@ namespace UP_02_01_Adarchenko.pages
                     OrdersButton.Visibility = Visibility.Visible;
 
                     var suppliers = App.db.Supplier.ToList();
-                    var list = new List<Supplier> { new Supplier { Id = 0, Name = "Все поставщики" } };
-                    list.AddRange(suppliers);
-                    FilterCombo.ItemsSource = list;
+                    suppliers.Insert(0, new Supplier { Id = -1, Name = "Все поставщики" });
+                    FilterCombo.ItemsSource = suppliers;
                     FilterCombo.DisplayMemberPath = "Name";
-                    FilterCombo.SelectedValuePath = "Id";
                     FilterCombo.SelectedIndex = 0;
                 }
                 if (user.RoleId == 1)
@@ -65,13 +63,14 @@ namespace UP_02_01_Adarchenko.pages
 
         private void ApplyFilters()
         {
-            if (FilterCombo == null || SearchBox == null || SortCombo == null || _allProducts == null) return;
+            if (FilterCombo == null || SearchBox == null || SortCombo == null || _allProducts == null)
+                return;
 
             var query = _allProducts.AsEnumerable();
 
-            if (FilterCombo.SelectedValue is int supplierId && supplierId > 0)
+            if (FilterCombo.SelectedItem is Supplier selectedSupplier && selectedSupplier.Id != -1)
             {
-                query = query.Where(p => p.SupplierId == supplierId);
+                query = query.Where(p => p.SupplierId == selectedSupplier.Id);
             }
 
             if (!string.IsNullOrWhiteSpace(SearchBox.Text))
@@ -101,19 +100,18 @@ namespace UP_02_01_Adarchenko.pages
         private void SortCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
         private void FilterCombo_SelectionChanged(object sender, SelectionChangedEventArgs e) => ApplyFilters();
 
-        private void ProductsList_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new LoginPage());
+        private void OrdersButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new OrderListPage(_currentUser));
+        private void AddButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new ProductEditPage(null, _currentUser));
+
+        private void ProductsList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (_currentUser == null || _currentUser.RoleId != 1) return;
-
             var selectedProduct = ProductsList.SelectedItem as Product;
             if (selectedProduct != null)
             {
                 NavigationService.Navigate(new ProductEditPage(selectedProduct, _currentUser));
             }
         }
-
-        private void BackButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new LoginPage());
-        private void OrdersButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new OrderListPage(_currentUser));
-        private void AddButton_Click(object sender, RoutedEventArgs e) => NavigationService.Navigate(new ProductEditPage(null, _currentUser));
     }
 }

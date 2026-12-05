@@ -24,8 +24,8 @@
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Button Content="Назад" Click="BackButton_Click" Grid.Column="0"/>
-            <TextBlock Text="Товары" Foreground="Black" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1"/>
-            <TextBlock x:Name="UserNameText" Foreground="Black" VerticalAlignment="Center" Margin="10" Grid.Column="2"/>
+            <TextBlock Text="Игрушки" FontSize="20" VerticalAlignment="Center" HorizontalAlignment="Center" Grid.Column="1"/>
+            <TextBlock x:Name="UserNameText" VerticalAlignment="Center" Margin="10" Grid.Column="2"/>
             <Button x:Name="OrdersButton" Content="Заказы" Click="OrdersButton_Click" Grid.Column="3" Visibility="Collapsed"/>
             <Button x:Name="AddButton" Content="Добавить товар" Click="AddButton_Click" Grid.Column="4" Visibility="Collapsed"/>
         </Grid>
@@ -45,7 +45,20 @@
         <ListBox x:Name="ProductsList" Grid.Row="2" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" MouseDoubleClick="ProductsList_MouseDoubleClick">
             <ListBox.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5" Background="{Binding RowBackground}">
+                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsHighDiscount}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Amount}" Value="0">
+                                        <Setter Property="Background" Value="{StaticResource OutOfStockBackground}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="150"/>
@@ -57,7 +70,7 @@
                                 <TextBlock FontWeight="Bold">
                                     <Run Text="{Binding Category.Name}"/> | <Run Text="{Binding Name}"/>
                                 </TextBlock>
-                                <TextBlock Text="{Binding Description, StringFormat='Описание: {0}'}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Description, StringFormat='Описание: {0}'}"/>
                                 <TextBlock Text="{Binding Manufacturer.Name, StringFormat='Производитель: {0}'}"/>
                                 <TextBlock Text="{Binding Supplier.Name, StringFormat='Поставщик: {0}'}"/>
                                 <StackPanel Orientation="Horizontal">
@@ -75,7 +88,7 @@
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
-                                    <TextBlock x:Name="NewPrice" Text="{Binding FinalPrice, StringFormat='{}{0:C}'}" FontWeight="Bold" Margin="5,0,0,0">
+                                    <TextBlock x:Name="NewPrice" Text="{Binding FinalPrice, StringFormat='{}'}" FontWeight="Bold" Margin="5,0,0,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="Visibility" Value="Visible"/>

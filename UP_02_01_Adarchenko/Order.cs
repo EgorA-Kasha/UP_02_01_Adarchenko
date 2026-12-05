@@ -21,10 +21,10 @@ namespace UP_02_01_Adarchenko
     
         public int Id { get; set; }
         public Nullable<System.DateTime> OrderDate { get; set; }
-        public Nullable<System.DateTime> DeliveryDate { get; set; }
+        public Nullable<System.DateTime> ReceivingDate { get; set; }
         public int PickUpPointId { get; set; }
-        public int ClientId { get; set; }
-        public string Code { get; set; }
+        public int UserId { get; set; }
+        public int Code { get; set; }
         public int StatusId { get; set; }
         public string Article { get; set; }
         public bool isDeleted { get; set; }

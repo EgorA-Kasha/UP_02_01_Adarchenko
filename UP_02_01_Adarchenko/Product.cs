@@ -23,7 +23,7 @@ namespace UP_02_01_Adarchenko
         public string Article { get; set; }
         public string Name { get; set; }
         public string Unit { get; set; }
-        public double Price { get; set; }
+        public decimal Price { get; set; }
         public int SupplierId { get; set; }
         public int ManufacturerId { get; set; }
         public int CategoryId { get; set; }
