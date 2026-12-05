@@ -188,8 +188,12 @@
     <None Include="BicyclesModel.edmx.diagram">
       <DependentUpon>BicyclesModel.edmx</DependentUpon>
     </None>
-    <None Include="docs\DemoBicycleDiagramm.pdf" />
-    <None Include="docs\DemoBicycleERDiagramm.pdf" />
+    <None Include="docs\1ДиаграммаПрецедентовАдарченко.drawio" />
+    <None Include="docs\1РКБДАдарченко.pdf" />
+    <None Include="docs\1ТестовыеСценарииАдарченко.docx" />
+    <None Include="docs\1ТестовыеСценарииАдарченко.pdf" />
+    <None Include="docs\DemoBicycle.bak" />
+    <None Include="docs\1ДиаграммаПрецедентовАдарченко.pdf" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
