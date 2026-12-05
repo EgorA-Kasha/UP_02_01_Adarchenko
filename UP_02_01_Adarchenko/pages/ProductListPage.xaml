@@ -53,7 +53,7 @@
                                     <DataTrigger Binding="{Binding IsHighDiscount}" Value="True">
                                         <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding Amount}" Value="0">
+                                    <DataTrigger Binding="{Binding InStock}" Value="0">
                                         <Setter Property="Background" Value="{StaticResource OutOfStockBackground}"/>
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -74,13 +74,14 @@
                                 <TextBlock Text="{Binding Manufacturer.Name, StringFormat='Производитель: {0}'}"/>
                                 <TextBlock Text="{Binding Supplier.Name, StringFormat='Поставщик: {0}'}"/>
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock x:Name="OldPrice" Text="{Binding Price, StringFormat='{}{0:C}'}" Foreground="Red" TextDecorations="Strikethrough">
+                                    <TextBlock x:Name="OldPrice" Text="{Binding Price, StringFormat='{}'}">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Setter Property="Foreground" Value="Red"/>
+                                                <Setter Property="TextDecorations" Value="Strikethrough"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Discount}" Value="0">
-                                                        <Setter Property="Visibility" Value="Visible"/>
                                                         <Setter Property="Foreground" Value="Black"/>
                                                         <Setter Property="TextDecorations" Value="None"/>
                                                     </DataTrigger>
@@ -88,7 +89,7 @@
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
-                                    <TextBlock x:Name="NewPrice" Text="{Binding FinalPrice, StringFormat='{}{0:C}'}" FontWeight="Bold" Margin="5,0,0,0">
+                                    <TextBlock x:Name="NewPrice" Text="{Binding FinalPrice, StringFormat='{}'}" FontWeight="Bold" Margin="5,0,0,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
                                                 <Setter Property="Visibility" Value="Visible"/>
@@ -101,8 +102,8 @@
                                         </TextBlock.Style>
                                     </TextBlock>
                                 </StackPanel>
-                                <TextBlock Text="{Binding Unit, StringFormat='Ед. изм.: {0}'}"/>
-                                <TextBlock Text="{Binding Amount, StringFormat='На складе: {0}'}"/>
+                                <TextBlock Text="{Binding MeasurementUnit, StringFormat='Ед. изм.: {0}'}"/>
+                                <TextBlock Text="{Binding InStock, StringFormat='На складе: {0}'}"/>
                             </StackPanel>
                             <StackPanel Grid.Column="2" Margin="5" VerticalAlignment="Center" HorizontalAlignment="Center">
                                 <TextBlock Text="{Binding Discount, StringFormat='Скидка: {0}%'}" FontWeight="Bold"/>
