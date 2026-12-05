@@ -189,6 +189,12 @@
       <DependentUpon>BuildMatModel.edmx</DependentUpon>
     </None>
     <None Include="docs\1ERДиаграммаАдарченко.pdf" />
+    <None Include="docs\1ДиаграммаПрецедентовАдарченко.drawio" />
+    <None Include="docs\1ДиаграммаПрецедентовАдарченко.pdf" />
+    <None Include="docs\1РКБДАдарченко.pdf" />
+    <None Include="docs\1ТестовыеСценарииАдарченко.docx" />
+    <None Include="docs\1ТестовыеСценарииАдарченко.pdf" />
+    <None Include="docs\DemoBuildMat.bak" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
