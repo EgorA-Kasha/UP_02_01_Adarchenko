@@ -198,20 +198,18 @@ namespace UP_02_01_Adarchenko.pages
         {
             if (_product.Id == 0) return;
 
-            if (App.db.OrderProduct.Any(op => op.ProductId == _product.Id))
-            {
-                MessageBox.Show("Невозможно удалить товар, так как он присутствует в заказе", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
             if (MessageBox.Show("Вы уверены, что хотите удалить товар?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 if (!string.IsNullOrWhiteSpace(_product.Image))
                 {
                     string path = Path.Combine(Environment.CurrentDirectory, "images", _product.Image);
-                    if (File.Exists(path)) File.Delete(path);
+                    if (File.Exists(path))
+                    {
+                        try { File.Delete(path); } catch { }
+                    }
                 }
-                App.db.Product.Remove(_product);
+
+                _product.IsDeleted = true;
                 App.db.SaveChanges();
                 NavigationService.GoBack();
             }
