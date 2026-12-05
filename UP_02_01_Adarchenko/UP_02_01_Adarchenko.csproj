@@ -188,6 +188,7 @@
     <None Include="BicyclesModel.edmx.diagram">
       <DependentUpon>BicyclesModel.edmx</DependentUpon>
     </None>
+    <None Include="docs\1ERДиаграммаАдарченко.pdf" />
     <None Include="docs\1ДиаграммаПрецедентовАдарченко.drawio" />
     <None Include="docs\1РКБДАдарченко.pdf" />
     <None Include="docs\1ТестовыеСценарииАдарченко.docx" />
