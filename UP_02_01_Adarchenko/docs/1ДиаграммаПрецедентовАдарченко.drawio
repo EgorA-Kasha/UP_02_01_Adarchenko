@@ -4,20 +4,20 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="system_boundary" value="ИС ООО СтройМатериалы" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontStyle=1;fontSize=16;align=top;verticalAlign=top;spacingTop=10;fillColor=none;" parent="1" vertex="1">
+        <mxCell id="system_boundary" value="ИС ООО&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;ВелосипедДрайв&lt;/span&gt;&lt;pre&gt;&lt;span class=&quot;token tag&quot;&gt;&lt;span title=&quot;&amp;quot;&quot; class=&quot;token entity named-entity&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/pre&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fontStyle=1;fontSize=16;align=top;verticalAlign=top;spacingTop=10;fillColor=none;" parent="1" vertex="1">
           <mxGeometry x="300" y="50" width="500" height="810" as="geometry" />
         </mxCell>
         <mxCell id="actor_guest" value="Гость" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=none;strokeColor=#000000;strokeWidth=2;" parent="1" vertex="1">
-          <mxGeometry x="100" y="100" width="40" height="80" as="geometry" />
+          <mxGeometry x="170" y="100" width="40" height="80" as="geometry" />
         </mxCell>
         <mxCell id="actor_client" value="Авторизованный&lt;br&gt;клиент" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=none;strokeColor=#000000;strokeWidth=2;" parent="1" vertex="1">
-          <mxGeometry x="100" y="230" width="40" height="80" as="geometry" />
+          <mxGeometry x="170" y="230" width="40" height="80" as="geometry" />
         </mxCell>
         <mxCell id="actor_manager" value="Менеджер" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=none;strokeColor=#000000;strokeWidth=2;" parent="1" vertex="1">
-          <mxGeometry x="100" y="380" width="40" height="80" as="geometry" />
+          <mxGeometry x="170" y="370" width="40" height="80" as="geometry" />
         </mxCell>
         <mxCell id="actor_admin" value="Администратор" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=none;strokeColor=#000000;strokeWidth=2;" parent="1" vertex="1">
-          <mxGeometry x="100" y="530" width="40" height="80" as="geometry" />
+          <mxGeometry x="170" y="520" width="40" height="80" as="geometry" />
         </mxCell>
         <mxCell id="uc_auth" value="Авторизация в системе" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1" parent="1" vertex="1">
           <mxGeometry x="490" y="220" width="180" height="60" as="geometry" />
@@ -37,7 +37,7 @@
         <mxCell id="uc_manage_orders" value="Управление заказами&lt;br&gt;(Добавление, Редактирование, Удаление)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontStyle=1" parent="1" vertex="1">
           <mxGeometry x="520" y="730" width="200" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="k2m79Do1_U65jxQc4qNS-2" value="" style="curved=1;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" target="uc_manage_orders">
+        <mxCell id="k2m79Do1_U65jxQc4qNS-2" value="" style="curved=1;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor_admin" target="uc_manage_orders">
           <mxGeometry width="50" height="50" relative="1" as="geometry">
             <mxPoint x="134.67" y="573.125" as="sourcePoint" />
             <mxPoint x="549.9966518651069" y="793.7293633172746" as="targetPoint" />
@@ -125,6 +125,26 @@
             <mxPoint x="480" y="330" as="targetPoint" />
             <Array as="points">
               <mxPoint x="430" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k2m79Do1_U65jxQc4qNS-13" value="" style="curved=1;endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="actor_admin" target="actor_manager">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="110" y="680" as="sourcePoint" />
+            <mxPoint x="120" y="500" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="120" y="540" />
+              <mxPoint x="90" y="470" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k2m79Do1_U65jxQc4qNS-14" value="" style="curved=1;endArrow=classic;html=1;rounded=0;" edge="1" parent="1" source="actor_manager" target="actor_client">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="40" y="370" as="sourcePoint" />
+            <mxPoint x="90" y="420" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="100" y="370" />
+              <mxPoint x="110" y="300" />
             </Array>
           </mxGeometry>
         </mxCell>
