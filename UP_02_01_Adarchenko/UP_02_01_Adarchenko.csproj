@@ -62,10 +62,20 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="BuildMatModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BuildMatModel.Context.tt</DependentUpon>
+    </Compile>
     <Compile Include="BuildMatModel.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>BuildMatModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BuildMatModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BuildMatModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Category.cs">
       <DependentUpon>BuildMatModel.tt</DependentUpon>
@@ -104,9 +114,6 @@
     <Compile Include="Supplier.cs">
       <DependentUpon>BuildMatModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>BuildMatModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="User.cs">
       <DependentUpon>BuildMatModel.tt</DependentUpon>
     </Compile>
@@ -121,16 +128,6 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="BuildMatModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BuildMatModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BuildMatModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BuildMatModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>

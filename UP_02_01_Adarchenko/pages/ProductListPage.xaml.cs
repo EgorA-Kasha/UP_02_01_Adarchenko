@@ -55,6 +55,9 @@ namespace UP_02_01_Adarchenko.pages
             Loaded += (s, e) => LoadData();
         }
 
+        /// <summary>
+        /// Загружает список актуальных (неудаленных) товаров из базы данных.
+        /// </summary>
         private void LoadData()
         {
             _allProducts = App.db.Product.Where(p => p.IsDeleted == false).ToList();
