@@ -36,6 +36,9 @@ namespace UP_02_01_Adarchenko.pages
             Loaded += (s, e) => LoadData();
         }
 
+        /// <summary>
+        /// Загружает список актуальных (неудаленных) заказов из базы данных.
+        /// </summary>
         private void LoadData()
         {
             OrdersList.ItemsSource = App.db.Order.Where(o => o.IsDeleted == false).ToList();

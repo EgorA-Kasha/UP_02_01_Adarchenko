@@ -55,6 +55,9 @@ namespace UP_02_01_Adarchenko.pages
             ApplyFilters();
         }
 
+        /// <summary>
+        /// Применяет фильтрацию по поставщику, поиск по текстовым полям и сортировку к списку товаров.
+        /// </summary>
         private void ApplyFilters()
         {
             if (FilterCombo == null || SearchBox == null || SortCombo == null || _allProducts == null)

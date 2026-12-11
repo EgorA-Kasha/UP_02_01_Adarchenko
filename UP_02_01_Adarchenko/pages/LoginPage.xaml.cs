@@ -25,6 +25,11 @@ namespace UP_02_01_Adarchenko.pages
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Обрабатывает нажатие кнопки входа. Проверяет логин и пароль в базе данных.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
             var user = App.db.User.FirstOrDefault(u => u.Login == LoginBox.Text && u.Password == PasswordBox.Password);

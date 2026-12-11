@@ -62,32 +62,32 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="BicycleModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BicycleModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BicycleModel.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BicycleModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="BicycleModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>BicycleModel.edmx</DependentUpon>
-    </Compile>
     <Compile Include="Category.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DemoBicycleModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DemoBicycleModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DemoBicycleModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DemoBicycleModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DemoBicycleModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Manufacturer.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Order.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OrderProduct.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="pages\OrderEditPage.xaml.cs">
       <DependentUpon>OrderEditPage.xaml</DependentUpon>
@@ -99,26 +99,26 @@
       <DependentUpon>ProductEditPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="PickUpPoint.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Product.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProductPartial.cs" />
     <Compile Include="Role.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Status.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Supplier.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="sysdiagrams.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Compile Include="User.cs">
-      <DependentUpon>BicycleModel.tt</DependentUpon>
+      <DependentUpon>DemoBicycleModel.tt</DependentUpon>
     </Compile>
     <Page Include="Dictionary.xaml">
       <SubType>Designer</SubType>
@@ -181,12 +181,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="BicycleModel.edmx">
+    <EntityDeploy Include="DemoBicycleModel.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>BicycleModel.Designer.cs</LastGenOutput>
+      <LastGenOutput>DemoBicycleModel.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="BicycleModel.edmx.diagram">
-      <DependentUpon>BicycleModel.edmx</DependentUpon>
+    <None Include="DemoBicycleModel.edmx.diagram">
+      <DependentUpon>DemoBicycleModel.edmx</DependentUpon>
     </None>
     <None Include="docs\1ERДиаграммаАдарченко.pdf" />
     <None Include="docs\1ДиаграммаПрецедентовАдарченко.drawio" />
@@ -252,17 +252,17 @@
     </Resource>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="BicycleModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BicycleModel.edmx</DependentUpon>
-      <LastGenOutput>BicycleModel.Context.cs</LastGenOutput>
-    </Content>
-    <Content Include="BicycleModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>BicycleModel.edmx</DependentUpon>
-      <LastGenOutput>BicycleModel.cs</LastGenOutput>
-    </Content>
     <Content Include="db\DemoBicycles.sql" />
+    <Content Include="DemoBicycleModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DemoBicycleModel.edmx</DependentUpon>
+      <LastGenOutput>DemoBicycleModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DemoBicycleModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DemoBicycleModel.edmx</DependentUpon>
+      <LastGenOutput>DemoBicycleModel.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

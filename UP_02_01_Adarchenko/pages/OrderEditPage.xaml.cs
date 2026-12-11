@@ -46,6 +46,11 @@ namespace UP_02_01_Adarchenko.pages
             }
         }
 
+        /// <summary>
+        /// Сохраняет данные товара в базу данных. Выполняет валидацию введенных значений.
+        /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Данные события.</param>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(ArticleBox.Text) || StatusCombo.SelectedItem == null || AddressCombo.SelectedItem == null)
