@@ -67,16 +67,31 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="Category.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DemoToysModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DemoToysModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DemoToysModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DemoToysModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DemoToysModel.edmx</DependentUpon>
     </Compile>
     <Compile Include="Manufacturer.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Order.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="OrderProduct.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="pages\OrderEditPage.xaml.cs">
       <DependentUpon>OrderEditPage.xaml</DependentUpon>
@@ -88,41 +103,23 @@
       <DependentUpon>ProductEditPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="PickUpPoint.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Product.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="ProductPartial.cs" />
     <Compile Include="Role.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Status.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="Supplier.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ToysModel.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ToysModel.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ToysModel.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ToysModel.tt</DependentUpon>
-    </Compile>
-    <Compile Include="ToysModel.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>ToysModel.edmx</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Compile Include="User.cs">
-      <DependentUpon>ToysModel.tt</DependentUpon>
+      <DependentUpon>DemoToysModel.tt</DependentUpon>
     </Compile>
     <Page Include="Dictionary.xaml">
       <SubType>Designer</SubType>
@@ -185,17 +182,17 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EntityDeploy Include="DemoToysModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DemoToysModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DemoToysModel.edmx.diagram">
+      <DependentUpon>DemoToysModel.edmx</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <EntityDeploy Include="ToysModel.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>ToysModel.Designer.cs</LastGenOutput>
-    </EntityDeploy>
-    <None Include="ToysModel.edmx.diagram">
-      <DependentUpon>ToysModel.edmx</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -225,15 +222,15 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="db\DemoToys.sql" />
-    <Content Include="ToysModel.Context.tt">
+    <Content Include="DemoToysModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>ToysModel.edmx</DependentUpon>
-      <LastGenOutput>ToysModel.Context.cs</LastGenOutput>
+      <DependentUpon>DemoToysModel.edmx</DependentUpon>
+      <LastGenOutput>DemoToysModel.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="ToysModel.tt">
+    <Content Include="DemoToysModel.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>ToysModel.edmx</DependentUpon>
-      <LastGenOutput>ToysModel.cs</LastGenOutput>
+      <DependentUpon>DemoToysModel.edmx</DependentUpon>
+      <LastGenOutput>DemoToysModel.cs</LastGenOutput>
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
