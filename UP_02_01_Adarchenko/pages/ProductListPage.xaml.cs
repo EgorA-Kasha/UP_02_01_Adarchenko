@@ -51,7 +51,7 @@ namespace UP_02_01_Adarchenko.pages
 
         private void LoadData()
         {
-            _allProducts = App.db.Product.Where(p => p.IsDeleted == false).ToList();
+            _allProducts = App.db.Product.AsNoTracking().Where(p => p.IsDeleted == false).ToList();
             ApplyFilters();
         }
 

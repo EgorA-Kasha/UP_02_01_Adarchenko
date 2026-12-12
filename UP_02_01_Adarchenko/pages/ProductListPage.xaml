@@ -57,29 +57,12 @@
                             <Style TargetType="Border">
                                 <Setter Property="Background" Value="White"/>
                                 <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsHighDiscount}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
+                                    </DataTrigger>
+
                                     <DataTrigger Binding="{Binding InStock}" Value="0">
                                         <Setter Property="Background" Value="{StaticResource OutOfStockBackground}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Discount}" Value="16">
-                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Discount}" Value="17">
-                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Discount}" Value="18">
-                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Discount}" Value="19">
-                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Discount}" Value="20">
-                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Discount}" Value="25">
-                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Discount}" Value="30">
-                                        <Setter Property="Background" Value="{StaticResource DiscountBackground}"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>

@@ -11,6 +11,7 @@ namespace UP_02_01_Adarchenko
 {
     public partial class Product
     {
+        public bool IsHighDiscount => Discount > 15;
         public ImageSource ImagePath
         {
             get

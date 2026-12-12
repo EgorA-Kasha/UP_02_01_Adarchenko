@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using Microsoft.Win32;
+using System.Data;
 
 namespace UP_02_01_Adarchenko.pages
 {
@@ -129,21 +130,28 @@ namespace UP_02_01_Adarchenko.pages
         /// <param name="e">Данные события.</param>
         private void SaveButton_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(NameBox.Text) || CategoryCombo.SelectedItem == null)
+            if (string.IsNullOrWhiteSpace(NameBox.Text) ||
+                string.IsNullOrWhiteSpace(UnitBox.Text) ||
+                CategoryCombo.SelectedItem == null ||
+                ManufacturerCombo.SelectedItem == null ||
+                SupplierCombo.SelectedItem == null)
             {
-                MessageBox.Show("Заполните обязательные поля (Наименование, Категория)", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Заполните все обязательные поля (Наименование, Ед. изм., Категория, Производитель, Поставщик)", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+
             if (!decimal.TryParse(PriceBox.Text, out decimal price) || price < 0)
             {
                 MessageBox.Show("Некорректная цена. Значение должно быть неотрицательным числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
-            if (!int.TryParse(StockBox.Text, out int stock) || stock < 0)
+
+            if (!int.TryParse(StockBox.Text, out int amount) || amount < 0)
             {
                 MessageBox.Show("Некорректное количество. Значение должно быть неотрицательным целым числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
+
             if (!int.TryParse(DiscountBox.Text, out int discount) || discount < 0)
             {
                 MessageBox.Show("Некорректная скидка. Значение должно быть неотрицательным целым числом", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -157,7 +165,7 @@ namespace UP_02_01_Adarchenko.pages
             _product.SupplierId = (int)SupplierCombo.SelectedValue;
             _product.Price = price;
             _product.MeasurementUnit = UnitBox.Text;
-            _product.InStock = stock;
+            _product.InStock = amount;
             _product.Discount = discount;
 
             if (_product.Id == 0)
@@ -165,19 +173,22 @@ namespace UP_02_01_Adarchenko.pages
                 _product.Id = App.db.Product.Any() ? App.db.Product.Max(p => p.Id) + 1 : 1;
                 _product.Article = "ART" + Guid.NewGuid().ToString().Substring(0, 5).ToUpper();
                 _product.IsDeleted = false;
-
                 _product.Image = _newImagePath;
+
                 App.db.Product.Add(_product);
             }
-            else if (_newImagePath != _product.Image && !string.IsNullOrWhiteSpace(_product.Image))
+            else
             {
-                string oldPath = Path.Combine(Environment.CurrentDirectory, "images", _product.Image);
-                if (File.Exists(oldPath))
+                if (_newImagePath != _product.Image && !string.IsNullOrWhiteSpace(_product.Image))
                 {
-                    try { File.Delete(oldPath); } catch { }
+                    string oldPath = Path.Combine(Environment.CurrentDirectory, "images", _product.Image);
+                    if (File.Exists(oldPath))
+                    {
+                        try { File.Delete(oldPath); } catch { }
+                    }
                 }
 
-                if (!string.IsNullOrWhiteSpace(_newImagePath))
+                if (!string.IsNullOrWhiteSpace(_newImagePath) && _newImagePath != _product.Image)
                 {
                     string ext = Path.GetExtension(_newImagePath);
                     string newFileName = _product.Id.ToString() + "_" + Guid.NewGuid().ToString().Substring(0, 4) + ext;
@@ -186,13 +197,27 @@ namespace UP_02_01_Adarchenko.pages
 
                     if (File.Exists(tempPath))
                     {
-                        if (File.Exists(newPath)) File.Delete(newPath);
+                        if (File.Exists(newPath))
+                            File.Delete(newPath);
                         File.Move(tempPath, newPath);
                     }
-                    _newImagePath = newFileName;
+                    _product.Image = newFileName;
                 }
 
-                _product.Image = _newImagePath;
+                var existingProduct = App.db.Product.Find(_product.Id);
+                if (existingProduct != null)
+                {
+                    existingProduct.Name = _product.Name;
+                    existingProduct.Description = _product.Description;
+                    existingProduct.CategoryId = _product.CategoryId;
+                    existingProduct.ManufacturerId = _product.ManufacturerId;
+                    existingProduct.SupplierId = _product.SupplierId;
+                    existingProduct.Price = _product.Price;
+                    existingProduct.MeasurementUnit = _product.MeasurementUnit;
+                    existingProduct.InStock = _product.InStock;
+                    existingProduct.Discount = _product.Discount;
+                    existingProduct.Image = _product.Image;
+                }
             }
 
             App.db.SaveChanges();
